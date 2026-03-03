@@ -11,7 +11,7 @@ import guanyin from "@/data/guanyin.json"
 import { cn } from "@/lib/utils"
 
 type JiaobeiResult = "sheng" | "yin" | "laugh" | null
-type DeityKey = "guanyin" | "yuelao" | "chenghuang"
+type DeityKey = "guanyin" | "yuelao" | "chenghuang" | "sensoji"
 
 interface GuanyinFortune {
     id: number
