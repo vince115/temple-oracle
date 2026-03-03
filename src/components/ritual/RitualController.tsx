@@ -427,15 +427,16 @@ export default function RitualController({ deity, deityName }: Props) {
 
                                             {/* 詩文區（直排） */}
                                             <div className="flex-1 flex justify-center items-stretch text-stone-600 px-2">
-                                                <div className="flex w-full">
+                                                <div className="flex w-full justify-center gap-4">
 
                                                     {/* 左側詩文：增加 py-10 強化上下留白感 */}
                                                     <span className="my-4">
                                                         <div
-                                                            className="flex-1 text-xl tracking-[0.3rem] whitespace-pre-line flex justify-center my-10"
+                                                            className="text-xl tracking-[0.3rem] whitespace-pre-line my-10"
                                                             style={{
                                                                 writingMode: "vertical-rl",
                                                                 textOrientation: "upright",
+                                                                minWidth: "80px",
                                                             }}
                                                         >
                                                             {formattedPoem}
@@ -443,10 +444,11 @@ export default function RitualController({ deity, deityName }: Props) {
                                                     </span>
                                                     {/* 右側欄位：回歸最原始的單列結構 */}
                                                     <div
-                                                        className="border-l border-red-700/30 pl-4"
+                                                        className="border-l border-red-700/30 pr-4"
                                                         style={{
                                                             writingMode: "vertical-rl",
                                                             textOrientation: "upright",
+                                                            width: "60px",
                                                         }}
                                                     >
                                                         {/* 凶吉 */}
