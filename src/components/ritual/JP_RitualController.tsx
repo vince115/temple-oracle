@@ -20,10 +20,7 @@ interface SensojiFortune {
     }[]
     fortuneDetails: Record<string, string>
 
-    images: {
-        front: string   // 正面籤圖
-        back: string    // 背面籤圖
-    }
+    images?: string[]
 }
 
 export default function JP_RitualController() {
