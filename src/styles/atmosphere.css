@@ -1,0 +1,19 @@
+/* src/styles/atmosphere.css */
+
+/* Light – 暖燭光 */
+.atmosphere {
+    background:
+        radial-gradient(circle at 50% 35%,
+            rgba(255, 160, 60, 0.35) 0%,
+            rgba(255, 200, 120, 0.15) 35%,
+            var(--background) 75%);
+}
+
+/* Dark – 青燈幽光 */
+html.dark .atmosphere {
+    background:
+        radial-gradient(circle at 50% 35%,
+            rgba(100, 200, 220, 0.18) 0%,
+            rgba(60, 140, 160, 0.12) 35%,
+            var(--background) 80%);
+}

@@ -1,0 +1,43 @@
+// src/app/draw/[deity]/page.tsx
+
+import RitualController from "@/components/ritual/RitualController"
+import JP_RitualController from "@/components/ritual/JP_RitualController"
+
+import { notFound } from "next/navigation"
+
+interface PageProps {
+    params: Promise<{
+        deity: string
+    }>
+}
+type DeitySlug = typeof allowed[number]
+
+const allowed = ["guanyin", "chenghuang", "yuelao", "sensoji"] as const
+
+/* 🔥 slug → 顯示名稱 */
+const deityMap: Record<string, string> = {
+    guanyin: "觀 音",
+    chenghuang: "城 隍",
+    yuelao: "月 老",
+    sensoji: "淺 草 觀 音",
+}
+
+
+export default async function DrawPage({ params }: PageProps) {
+    const { deity } = await params   // ✅ 必須 await
+
+    if (deity === "sensoji") {
+        return <JP_RitualController />
+    }
+
+    if (!allowed.includes(deity as DeitySlug)) {
+        return notFound()
+    }
+
+    return (
+        <RitualController
+            deity={deity as DeitySlug}
+            deityName={deityMap[deity]}
+        />
+    )
+}
