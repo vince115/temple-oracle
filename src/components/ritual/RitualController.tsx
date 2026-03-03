@@ -12,49 +12,14 @@ import { cn } from "@/lib/utils"
 
 type JiaobeiResult = "sheng" | "yin" | "laugh" | null
 type DeityKey = "guanyin" | "yuelao" | "chenghuang" | "sensoji"
-
-interface GuanyinFortune {
-    id: number
-    title: string
-    poem: string
-
-    fortune: {
-        level: string
-        palace: string
-    }
-
-    poemMeaning: string
-    explanation?: string
-    interpretation?: string
-    summary?: string
-
-    detailedFortune?: Record<string, string>
-    keywords?: Partial<Record<string, string>>
-
-    stories?: {
-        title: string
-        content: string
-    }[]
-}
-
-interface YueLaoFortune {
-    id: number
-    level: string
-    poem: string
-}
-
-interface ChengHuangFortune {
-    id: number
-    image: string
-}
-
-
+type GuanyinFortune = (typeof guanyin)[number]
+type YueLaoFortune = (typeof yuelao)[number]
+type ChengHuangFortune = (typeof chenghuangLots)[number]
 
 type Fortune =
     | { type: "guanyin"; data: GuanyinFortune }
     | { type: "yuelao"; data: YueLaoFortune }
     | { type: "chenghuang"; data: ChengHuangFortune }
-
 
 interface Props {
     deity: DeityKey
@@ -97,11 +62,7 @@ export default function RitualController({ deity, deityName }: Props) {
     /* =========================
        神明資料對應
     ========================= */
-    const deityMap: {
-        guanyin: GuanyinFortune[]
-        yuelao: YueLaoFortune[]
-        chenghuang: ChengHuangFortune[]
-    } = {
+    const deityMap = {
         guanyin,
         yuelao,
         chenghuang: chenghuangLots,
@@ -110,6 +71,8 @@ export default function RitualController({ deity, deityName }: Props) {
        抽籤
     ========================= */
     const drawFortune = () => {
+        if (deity === "sensoji") return
+
         const fortunes = deityMap[deity]
 
         if (!fortunes?.length) {
