@@ -6,22 +6,8 @@ import JP_FortuneCylinder from "./JP_FortuneCylinder"
 import sensoji from "@/data/sensoji.json"
 
 type Step = "intro" | "shaking" | "result"
+type SensojiFortune = (typeof sensoji)[number]
 
-interface SensojiFortune {
-    id: number
-    number: number
-
-    title: string
-    fortuneLevel: string
-
-    poem: {
-        line: string;
-        meaning: string
-    }[]
-    fortuneDetails: Record<string, string>
-
-    images?: string[]
-}
 
 export default function JP_RitualController() {
     const [step, setStep] = useState<Step>("intro")
