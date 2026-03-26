@@ -1,36 +1,47 @@
 # Temple Oracle
 
-Temple Oracle is a minimalist online fortune drawing project inspired by traditional temple practices such as Guanyin lots and Sensoji omikuji.
+Temple Oracle is a digital ritual experience that simulates traditional temple fortune drawing through structured interaction and interface design.
 
-This project explores how ritual, typography, spacing, and subtle animation can recreate a calm and contemplative experience in a digital environment.
+Inspired by practices such as Guanyin lots and Sensoji omikuji, this project focuses on **ritual flow, typography, spacing, and subtle animation** to recreate a calm and contemplative experience in a modern web interface.
 
-Temple Oracle 是一個以傳統廟宇抽籤文化為靈感的線上籤詩專案。
-透過留白、紙張質感與 3D 翻面動畫，嘗試在數位介面中重現抽籤儀式的沉靜感。
+---
+
+Temple Oracle 是一個以傳統廟宇抽籤文化為靈感的數位體驗專案。
+
+不同於一般隨機抽籤工具，本專案著重於「儀式流程設計」，
+透過留白、排版、紙張質感與 3D 翻面動畫，
+在數位介面中重現抽籤過程的沉靜與節奏。
+
+目前收錄：
+觀音、城隍、月老，以及日本淺草觀音籤。
 
 ---
 
 ## Features
 
-- Multi-deity support  
-  Guanyin / Chenghuang / Yuelao / Sensoji
+- Structured ritual flow  
+  Step-based interaction that simulates real-world fortune drawing behavior
 
-- 3D card flip animation  
-  Real front/back rendering instead of mirrored transform
+- Multi-deity system  
+  Supports Guanyin, Chenghuang, Yuelao, and Sensoji traditions
 
-- JSON-driven fortune structure  
+- Immersive card interaction  
+  3D flip animation with true front/back rendering (not mirrored transform)
 
-- Paper-inspired background tone and texture alignment
+- Data-driven architecture  
+  JSON-based fortune system for flexible content extension
 
-- Responsive layout (mobile / desktop)
+- Responsive design  
+  Optimized experience across mobile and desktop
 
 ---
 
 ## Tech Stack
 
-Next.js (App Router)  
-TypeScript  
-Tailwind CSS  
-CSS 3D Transform  
+- Next.js (App Router)
+- TypeScript
+- Tailwind CSS
+- CSS 3D Transform
 
 ---
 
