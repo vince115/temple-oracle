@@ -8,9 +8,8 @@ export default function HomePage() {
 
         <div className="mb-16">
           <p className="text-base tracking-[0.5em] text-foreground/60">
-            TEMPLE ORACLE
           </p>
-          <div className="mt-6 w-16 h-px bg-foreground/20 mx-auto" />
+ 
         </div>
 
         <h1 className="text-4xl md:text-5xl font-light tracking-[0.4em] text-foreground">

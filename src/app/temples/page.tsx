@@ -7,12 +7,7 @@ export default function TemplesPage() {
             <div className="text-center max-w-3xl w-full">
 
                 {/* Header */}
-                <div className="mb-10">
-                    <p className="text-base tracking-[0.5em] text-foreground/60">
-                        TEMPLE ORACLE
-                    </p>
-
-                </div>
+                <div className="mb-10"> </div>
 
                 <h1 className="text-xl font-light text-stone-500">
                     選 擇 神 祇
