@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import Image from "next/image"
-import JP_FortuneCylinder from "./JP_FortuneCylinder"
+import { OmikujiBoxView } from "./three/RitualProps"
 import sensoji from "@/data/sensoji.json"
 
 type Step = "intro" | "shaking" | "result"
@@ -60,7 +60,7 @@ export default function JP_RitualController() {
                 {step === "shaking" && (
                     <div className="text-center space-y-6">
                         <p className="tracking-widest text-red-700">御籤抽取中</p>
-                        < JP_FortuneCylinder shaking />
+                        <OmikujiBoxView shaking />
                     </div>
                 )}
 

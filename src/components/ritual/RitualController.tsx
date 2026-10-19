@@ -3,8 +3,7 @@
 
 import Image from "next/image"
 import { useState } from "react"
-import FortuneCylinder from "./FortuneCylinder"
-import JiaobeiPhysics from "./JiaobeiPhysics"
+import { FortuneCylinderView, JiaobeiView } from "./three/RitualProps"
 import yuelao from "@/data/yuelao.json"
 import { chenghuangLots } from "@/data/chenghuang"
 import guanyin from "@/data/guanyin.json"
@@ -202,7 +201,7 @@ export default function RitualController({ deity, deityName }: Props) {
                         </p>
 
                         <div className="flex justify-center">
-                            <FortuneCylinder shaking />
+                            <FortuneCylinderView shaking />
                         </div>
 
                         <p className="text-sm text-foreground/60">
@@ -220,7 +219,9 @@ export default function RitualController({ deity, deityName }: Props) {
                             您抽中 第 {fortune.data.id} 籤
                         </p>
 
-                        <div className="w-4 h-40 bg-amber-700 mx-auto animate-rise rounded-sm" />
+                        <div className="flex justify-center">
+                            <FortuneCylinderView drawn />
+                        </div>
 
                         <button
                             onClick={() => setStep("confirm")}
@@ -254,7 +255,7 @@ export default function RitualController({ deity, deityName }: Props) {
                             </div>
                         </div>
 
-                        <JiaobeiPhysics result={jiaobeiResult} isSpinning={loading} />
+                        <JiaobeiView result={jiaobeiResult} isSpinning={loading} />
 
                         <div className="h-24 flex flex-col items-center justify-center">
                             {!loading && (shengCount < 3) && (
