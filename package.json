@@ -5,6 +5,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "cf:preview": "pnpm run build && npx wrangler pages dev",
+    "cf:deploy": "pnpm run build && npx wrangler pages deploy --branch main",
     "start": "next start",
     "lint": "eslint"
   },
