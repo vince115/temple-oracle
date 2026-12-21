@@ -23,6 +23,13 @@ const deityMap: Record<string, string> = {
 }
 
 
+// 靜態匯出：只產生這四個頁面，其他路徑回 404
+export const dynamicParams = false
+
+export function generateStaticParams() {
+    return allowed.map((deity) => ({ deity }))
+}
+
 export default async function DrawPage({ params }: PageProps) {
     const { deity } = await params   // ✅ 必須 await
 

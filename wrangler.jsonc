@@ -1,0 +1,7 @@
+// 靜態網站（next build 產生的 out/），部署到 Cloudflare Pages
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "vince115-temple-oracle",
+  "compatibility_date": "2026-12-01",
+  "pages_build_output_dir": "./out"
+}
