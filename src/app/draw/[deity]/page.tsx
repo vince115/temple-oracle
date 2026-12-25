@@ -3,6 +3,7 @@
 import RitualController from "@/components/ritual/RitualController"
 import JP_RitualController from "@/components/ritual/JP_RitualController"
 
+import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 
 interface PageProps {
@@ -28,6 +29,12 @@ export const dynamicParams = false
 
 export function generateStaticParams() {
     return allowed.map((deity) => ({ deity }))
+}
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+    const { deity } = await params
+    const name = deityMap[deity]?.replaceAll(" ", "")
+    return name ? { title: `${name}抽籤｜Temple Oracle` } : {}
 }
 
 export default async function DrawPage({ params }: PageProps) {
